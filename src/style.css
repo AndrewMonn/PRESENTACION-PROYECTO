@@ -1,0 +1,228 @@
+
+/* --- Global Styles & Resets --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* Prevents scrollbars from the canvas */
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #000;
+}
+
+/* --- Dynamic Background --- */
+#matrix-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* --- Presentation Container --- */
+#presentation-container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 1100px;
+    height: 95%;
+    max-height: 700px;
+    margin: 3vh auto; /* Center vertically and horizontally */
+    background: rgba(10, 25, 47, 0.85); /* Dark blue, semi-transparent */
+    border: 1px solid rgba(0, 191, 255, 0.3); /* Deep sky blue border */
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px); /* Frosted glass effect */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Slides --- */
+#slides-wrapper {
+    flex-grow: 1;
+    padding: 40px 60px;
+    position: relative;
+    color: #e0e0e0; /* Light gray text for contrast */
+}
+
+/* --- Title Slide Specific Layout --- */
+.slide-title-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.presenter-info {
+    width: 180%;
+    font-size: 1.1rem;
+    color: #ccd6f6;
+    line-height: 1.6;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+/* Adjust the central title to take up more space */
+.slide-title-layout .slide-content {
+    flex: 2; /* Give it more weight to keep it centered properly */
+}
+
+.slide {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    animation: fadeIn 0.7s ease-in-out;
+}
+
+.slide.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-content {
+    width: 100%;
+    max-width: 800px;
+}
+
+.slide-content.text-center {
+    text-align: center;
+}
+
+/* --- Typography --- */
+h1, h2, h3, p, li {
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+h1.title {
+    font-size: 2.8rem;
+    color: #64ffda; /* A bright, techy aqua */
+    margin-bottom: 1rem;
+}
+
+p.subtitle {
+    font-size: 1.5rem;
+    color: #ccd6f6;
+}
+
+h2 {
+    font-size: 2.2rem;
+    color: #00bfff; /* Deep Sky Blue */
+    margin-bottom: 2rem;
+    border-bottom: 2px solid rgba(0, 191, 255, 0.5);
+    padding-bottom: 0.5rem;
+}
+
+h3 {
+    font-size: 1.6rem;
+    color: #ccd6f6;
+    margin-bottom: 1.5rem;
+}
+
+p, li {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+strong, b {
+    color: #64ffda; /* Aqua color for emphasis */
+}
+
+/* --- Lists --- */
+ul, ol {
+    padding-left: 25px;
+    margin-top: 1rem;
+}
+
+ul.list-disc li, ol.list-decimal li {
+    margin-bottom: 1rem;
+}
+
+ul.list-circle {
+    list-style-type: circle;
+    margin-top: 0.5rem;
+    padding-left: 30px;
+}
+ul.list-none {
+    list-style-type: none;
+}
+
+
+/* --- Grid Layout (for Requirements slide) --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    width: 100%;
+}
+
+/* --- Navigation Controls --- */
+.navigation-controls {
+    flex-shrink: 0;
+    background-color: rgba(10, 25, 47, 0.9);
+    border-top: 1px solid rgba(0, 191, 255, 0.3);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ccd6f6;
+}
+
+#slide-counter {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+button {
+    background-color: #00bfff;
+    color: #0a192f;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background-color: #64ffda;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background-color: #334155;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* Image Placeholder Styling */
+[Image] {
+    display: block;
+    margin: 1.5rem auto;
+    max-width: 80%;
+    max-height: 150px;
+    height: auto;
+    filter: brightness(0.9);
+    opacity: 0.7;
+}
+
+h1 + [Image] { /* Specific style for title slide image */
+    max-height: 120px;
+    margin-bottom: 2rem;
+}

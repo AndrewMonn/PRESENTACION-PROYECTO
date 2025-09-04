@@ -1,0 +1,11 @@
+{
+  "name": "presentacion-proyecto",
+  "version": "1.0.0",
+  "description": "Diapositivas para presentacion de proyecto",
+  "main": "main.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "AndrewMonn , Franklin H.",
+  "license": "MIT"
+}
